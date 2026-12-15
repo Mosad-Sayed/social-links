@@ -15,7 +15,7 @@
     body { margin:0; min-height:100vh; font-family:'Cairo',sans-serif; color:#fff; background:radial-gradient(circle at 50% 0%,#26324a 0,#111827 42%,#080c16 100%); padding:28px 16px; }
     .wrap { width:min(100%,520px); margin:0 auto; }
     .card { background:rgba(20,28,46,.94); border:1px solid rgba(214,179,106,.28); border-radius:26px; padding:30px 22px; box-shadow:0 22px 70px rgba(0,0,0,.38); text-align:center; }
-    .logo { width:78px; height:78px; margin:0 auto 14px; border-radius:24px; display:grid; place-items:center; color:#17130a; font-size:30px; font-weight:800; background:linear-gradient(145deg,var(--gold2),#b78b3f); box-shadow:0 8px 26px #d6b36a33; }
+    .logo-img { display:block; width:132px; height:132px; object-fit:contain; margin:0 auto 14px; filter:drop-shadow(0 8px 18px #d6b36a30); }
     h1 { margin:0; font-size:27px; font-weight:800; }
     .subtitle { color:var(--muted); margin:7px 0 24px; font-size:14px; }
     .links { display:grid; gap:12px; }
@@ -32,13 +32,13 @@
     .download-qr:hover { transform:translateY(-2px); box-shadow:0 8px 22px #d6b36a33; }
     .download-qr:focus-visible { outline:3px solid #fff; outline-offset:3px; }
     .footer { text-align:center; color:#8490a4; font-size:11px; margin:18px 0 0; }
-    @media(max-width:380px){ .card{padding:24px 16px} h1{font-size:23px} }
+    @media(max-width:380px){ .card{padding:24px 16px} h1{font-size:23px} .logo-img{width:116px;height:116px} }
   </style>
 </head>
 <body>
   <main class="wrap">
     <section class="card">
-      <div class="logo">براند أبو الخير</div>
+      <img class="logo-img" src="logo.svg" alt="شعار براند أبو الخير للملابس">
       <h1>تابعنا وتواصل معنا</h1>
       <p class="subtitle">كل روابطنا الرسمية في مكان واحد</p>
 
@@ -51,12 +51,17 @@
         <a class="link" href="https://www.tiktok.com/" target="_blank" rel="noopener"><span class="icon">🎵</span> تابعنا على تيك توك</a>
       </nav>
 
-     
+      <section class="qr-area">
+        <h2>امسح الكود للوصول لكل روابطنا</h2>
+        <p>افتح كاميرا هاتفك ووجّهها إلى رمز QR</p>
+        <div id="qrcode" aria-label="رمز QR الخاص بهذه الصفحة"></div><br>
+        <button class="download-qr" type="button" onclick="downloadQR()">⬇ تحميل كيو آر للطباعة</button>
+        <div class="qr-note">يتم إنشاء الكود تلقائيًا من رابط الصفحة المنشورة.</div>
+      </section>
     </section>
-    <div class="footer">© جميع الحقوق محفوظة</div>
+    <div class="footer">© جميع الحقوق محفوظة لبراند أبو الخير</div>
   </main>
   <script>
-    // ينشئ QR للرابط الحالي تلقائيًا؛ بعد رفع الصفحة سيقود الزائر إليها مباشرة.
     const qrBox = document.getElementById('qrcode');
     if (window.QRCode) {
       new QRCode(qrBox, { text: window.location.href, width: 180, height: 180, colorDark: '#111827', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.H });
@@ -69,27 +74,20 @@
         alert('تعذر تحميل مولّد QR. تأكد من الاتصال بالإنترنت ثم حاول مرة أخرى.');
         return;
       }
-
       const highResBox = document.createElement('div');
       highResBox.style.position = 'fixed';
       highResBox.style.left = '-9999px';
       highResBox.style.top = '0';
       document.body.appendChild(highResBox);
-
       new QRCode(highResBox, {
-        text: window.location.href,
-        width: 1200,
-        height: 1200,
-        colorDark: '#000000',
-        colorLight: '#ffffff',
+        text: window.location.href, width: 1200, height: 1200,
+        colorDark: '#000000', colorLight: '#ffffff',
         correctLevel: QRCode.CorrectLevel.H
       });
-
       setTimeout(() => {
         const canvas = highResBox.querySelector('canvas');
         const img = highResBox.querySelector('img');
         const dataUrl = canvas ? canvas.toDataURL('image/png') : (img ? img.src : '');
-
         if (dataUrl) {
           const link = document.createElement('a');
           link.href = dataUrl;
