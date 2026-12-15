@@ -1,100 +1,384 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#111827" />
-  <title>روابطنا الرسمية</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <style>
-    :root { --gold:#d6b36a; --gold2:#f1d99b; --bg:#0b1020; --panel:#141c2e; --muted:#aab4c5; }
-    * { box-sizing:border-box; }
-    body { margin:0; min-height:100vh; font-family:'Cairo',sans-serif; color:#fff; background:radial-gradient(circle at 50% 0%,#26324a 0,#111827 42%,#080c16 100%); padding:28px 16px; }
-    .wrap { width:min(100%,520px); margin:0 auto; }
-    .card { background:rgba(20,28,46,.94); border:1px solid rgba(214,179,106,.28); border-radius:26px; padding:30px 22px; box-shadow:0 22px 70px rgba(0,0,0,.38); text-align:center; }
-    .logo-img { display:block; width:132px; height:132px; object-fit:contain; margin:0 auto 14px; filter:drop-shadow(0 8px 18px #d6b36a30); }
-    h1 { margin:0; font-size:27px; font-weight:800; }
-    .subtitle { color:var(--muted); margin:7px 0 24px; font-size:14px; }
-    .links { display:grid; gap:12px; }
-    .link { min-height:58px; display:flex; align-items:center; justify-content:center; gap:11px; padding:12px 16px; border-radius:15px; text-decoration:none; color:#fff; font-weight:700; border:1px solid rgba(255,255,255,.09); background:#202b40; transition:.2s; }
-    .link:hover { transform:translateY(-2px); border-color:var(--gold); background:#293750; }
-    .icon { width:27px; font-size:21px; }
-    .qr-area { margin:26px auto 0; padding-top:22px; border-top:1px solid rgba(255,255,255,.1); }
-    .qr-area h2 { font-size:17px; margin:0 0 6px; }
-    .qr-area p { color:var(--muted); font-size:12px; margin:0 0 14px; }
-    #qrcode { display:inline-block; background:#fff; padding:10px; border-radius:14px; min-width:180px; min-height:180px; }
-    #qrcode img, #qrcode canvas { display:block; }
-    .qr-note { margin-top:12px; font-size:11px; color:#8995a8; }
-    .download-qr { display:inline-flex; align-items:center; justify-content:center; gap:8px; margin-top:16px; padding:12px 22px; border:0; border-radius:12px; background:linear-gradient(145deg,var(--gold2),#b78b3f); color:#17130a; font-family:inherit; font-size:14px; font-weight:800; cursor:pointer; transition:.2s; }
-    .download-qr:hover { transform:translateY(-2px); box-shadow:0 8px 22px #d6b36a33; }
-    .download-qr:focus-visible { outline:3px solid #fff; outline-offset:3px; }
-    .footer { text-align:center; color:#8490a4; font-size:11px; margin:18px 0 0; }
-    @media(max-width:380px){ .card{padding:24px 16px} h1{font-size:23px} .logo-img{width:116px;height:116px} }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>براند أبو الخير | روابطنا الرسمية</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+:root {
+  --gold:#d5ad62;
+  --gold-light:#f5dda0;
+  --bg:#090909;
+  --panel:#151515;
+  --muted:#999;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  min-height:100vh;
+  padding:35px 16px;
+  font-family:'Cairo',sans-serif;
+  color:#fff;
+  background:
+  radial-gradient(ellipse at 50% 0%,#3b2b12 0%,transparent 48%),
+  linear-gradient(145deg,#090909,#151515,#080808);
+}
+
+.wrap {
+  width:min(100%,480px);
+  margin:auto;
+}
+
+.card {
+  position:relative;
+  overflow:hidden;
+  padding:35px 25px;
+  border:1px solid #c49b4d55;
+  border-radius:28px;
+  background:linear-gradient(145deg,#1b1b1b,#101010);
+  box-shadow:0 25px 80px #000b,0 0 35px #d5ad6210;
+  text-align:center;
+}
+
+.card::before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:20%;
+  width:60%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+
+.logo-img {
+  width:145px;
+  height:145px;
+  object-fit:contain;
+  display:block;
+  margin:0 auto 15px;
+  filter:drop-shadow(0 0 18px #d5ad6230);
+}
+
+h1 {
+  margin:0;
+  font-size:27px;
+  font-weight:900;
+  color:var(--gold-light);
+}
+
+.subtitle {
+  color:#aaa;
+  font-size:13px;
+  margin:8px 0 28px;
+}
+
+.section-title {
+  color:var(--gold);
+  font-size:13px;
+  margin-bottom:13px;
+  text-align:right;
+  font-weight:700;
+}
+
+.links {
+  display:grid;
+  gap:13px;
+}
+
+.link {
+  position:relative;
+  min-height:68px;
+  display:flex;
+  align-items:center;
+  gap:15px;
+  padding:12px 16px;
+  text-decoration:none;
+  color:white;
+  background:linear-gradient(110deg,#242424,#191919);
+  border:1px solid #ffffff12;
+  border-radius:16px;
+  transition:.3s ease;
+  text-align:right;
+}
+
+.link:hover {
+  transform:translateY(-3px);
+  border-color:var(--gold);
+  background:linear-gradient(110deg,#302719,#202020);
+  box-shadow:0 9px 25px #d5ad6217;
+}
+
+.icon-box {
+  width:43px;
+  height:43px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:13px;
+  font-size:23px;
+  background:#ffffff0d;
+}
+
+.facebook .icon-box {color:#1877F2}
+.whatsapp .icon-box {color:#25D366}
+.telegram .icon-box {color:#29A9EB}
+.tiktok .icon-box {color:#fff}
+
+.link-info {
+  flex:1;
+}
+
+.link-title {
+  font-size:14px;
+  font-weight:800;
+  display:block;
+}
+
+.link-sub {
+  display:block;
+  color:#999;
+  font-size:10px;
+  margin-top:2px;
+}
+
+.arrow {
+  color:var(--gold);
+  font-size:13px;
+}
+
+.qr-area {
+  margin-top:30px;
+  padding-top:24px;
+  border-top:1px solid #ffffff15;
+}
+
+.qr-area h2 {
+  font-size:17px;
+  color:var(--gold-light);
+  margin:0 0 5px;
+}
+
+.qr-area p {
+  color:#999;
+  font-size:11px;
+  margin:0 0 15px;
+}
+
+#qrcode {
+  display:inline-block;
+  padding:12px;
+  background:white;
+  border-radius:15px;
+  min-width:180px;
+  min-height:180px;
+}
+
+#qrcode img,#qrcode canvas {
+  display:block;
+  max-width:100%;
+}
+
+.download-qr {
+  display:flex;
+  margin:16px auto 0;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:12px 23px;
+  border:0;
+  border-radius:12px;
+  background:linear-gradient(135deg,#f5dda0,#bd9145);
+  color:#17110a;
+  font-family:inherit;
+  font-weight:900;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.download-qr:hover {
+  transform:scale(1.04);
+  box-shadow:0 7px 25px #d5ad6240;
+}
+
+.footer {
+  color:#777;
+  font-size:10px;
+  margin-top:25px;
+}
+
+.footer span {color:var(--gold)}
+
+@media(max-width:380px) {
+  .card {padding:27px 17px}
+  h1 {font-size:23px}
+}
+</style>
 </head>
+
 <body>
-  <main class="wrap">
-    <section class="card">
-      <img class="logo-img" src="logo.svg" alt="شعار براند أبو الخير للملابس">
-      <h1>تابعنا وتواصل معنا</h1>
-      <p class="subtitle">كل روابطنا الرسمية في مكان واحد</p>
 
-      <!-- غيّر قيمة href في كل زر إلى الرابط الخاص بك -->
-      <nav class="links" aria-label="روابط التواصل الاجتماعي">
-        
-        <a class="link" href="https://www.facebook.com/profile.php?id=100063958065624" target="_blank" rel="noopener"><span class="icon">📘</span> براند أبو الخير للملابس الشبابي</a>
-        <a class="link" href="https://www.facebook.com/abuelkhi/" target="_blank" rel="noopener"><span class="icon">📘</span> براند أبو الخير للملابس الاطفالي</a>
-        <a class="link" href="https://chat.whatsapp.com/" target="_blank" rel="noopener"><span class="icon">🟢</span> انضم إلى جروب الواتساب</a>
-        <a class="link" href="https://t.me/" target="_blank" rel="noopener"><span class="icon">✈️</span> تابعنا على تليجرام</a>
-        <a class="link" href="https://www.tiktok.com/" target="_blank" rel="noopener"><span class="icon">🎵</span> تابعنا على تيك توك</a>
-      </nav>
+<main class="wrap">
+<section class="card">
 
-      
-    <div class="footer">© جميع الحقوق محفوظة لبراند أبو الخير</div>
-  </main>
-  <script>
-    const qrBox = document.getElementById('qrcode');
-    if (window.QRCode) {
-      new QRCode(qrBox, { text: window.location.href, width: 180, height: 180, colorDark: '#111827', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.H });
+  <img class="logo-img" src="logo.svg" alt="شعار براند أبو الخير">
+
+  <h1>براند أبو الخير</h1>
+  <p class="subtitle">للملابس الشبابي والأطفالي</p>
+
+  <div class="section-title">تواصل معنا وتابع أحدث منتجاتنا</div>
+
+  <nav class="links">
+
+    <a class="link facebook"
+       href="https://www.facebook.com/profile.php?id=100063958065624"
+       target="_blank" rel="noopener">
+      <div class="icon-box">
+        <i class="fa-brands fa-facebook-f"></i>
+      </div>
+      <div class="link-info">
+        <span class="link-title">ملابس شبابي</span>
+        <span class="link-sub">تابع أحدث الموديلات والعروض</span>
+      </div>
+      <i class="fa-solid fa-chevron-left arrow"></i>
+    </a>
+
+    <a class="link facebook"
+       href="https://www.facebook.com/abuelkhi/"
+       target="_blank" rel="noopener">
+      <div class="icon-box">
+        <i class="fa-brands fa-facebook-f"></i>
+      </div>
+      <div class="link-info">
+        <span class="link-title">ملابس أطفالي</span>
+        <span class="link-sub">أجمل ملابس الأطفال</span>
+      </div>
+      <i class="fa-solid fa-chevron-left arrow"></i>
+    </a>
+
+    <a class="link whatsapp"
+       href="https://chat.whatsapp.com/"
+       target="_blank" rel="noopener">
+      <div class="icon-box">
+        <i class="fa-brands fa-whatsapp"></i>
+      </div>
+      <div class="link-info">
+        <span class="link-title">جروب الواتساب</span>
+        <span class="link-sub">انضم لعائلتنا وكن أول من يعرف عروضنا</span>
+      </div>
+      <i class="fa-solid fa-chevron-left arrow"></i>
+    </a>
+
+    <a class="link telegram"
+       href="https://t.me/"
+       target="_blank" rel="noopener">
+      <div class="icon-box">
+        <i class="fa-brands fa-telegram"></i>
+      </div>
+      <div class="link-info">
+        <span class="link-title">تليجرام</span>
+        <span class="link-sub">تابع جديدنا على تليجرام</span>
+      </div>
+      <i class="fa-solid fa-chevron-left arrow"></i>
+    </a>
+
+    <a class="link tiktok"
+       href="https://www.tiktok.com/"
+       target="_blank" rel="noopener">
+      <div class="icon-box">
+        <i class="fa-brands fa-tiktok"></i>
+      </div>
+      <div class="link-info">
+        <span class="link-title">تيك توك</span>
+        <span class="link-sub">شاهد أحدث الفيديوهات والموديلات</span>
+      </div>
+      <i class="fa-solid fa-chevron-left arrow"></i>
+    </a>
+
+  </nav>
+
+  <div class="qr-area">
+    <h2><i class="fa-solid fa-qrcode"></i> امسح الكود وتابعنا</h2>
+    <p>كل روابط براند أبو الخير في مكان واحد</p>
+
+    <div id="qrcode"></div>
+
+    <button class="download-qr" onclick="downloadQR()">
+      <i class="fa-solid fa-download"></i>
+      تحميل QR Code
+    </button>
+  </div>
+
+  <div class="footer">
+    © جميع الحقوق محفوظة <span>لبراند أبو الخير</span>
+  </div>
+
+</section>
+</main>
+
+<script>
+const qrBox = document.getElementById('qrcode');
+
+if(window.QRCode) {
+  new QRCode(qrBox,{
+    text:window.location.href,
+    width:180,
+    height:180,
+    colorDark:'#111111',
+    colorLight:'#ffffff',
+    correctLevel:QRCode.CorrectLevel.H
+  });
+} else {
+  qrBox.textContent='تعذر تحميل QR Code';
+}
+
+function downloadQR() {
+  if(!window.QRCode) {
+    alert('تأكد من الاتصال بالإنترنت');
+    return;
+  }
+
+  const temp=document.createElement('div');
+  temp.style.position='fixed';
+  temp.style.left='-9999px';
+  document.body.appendChild(temp);
+
+  new QRCode(temp,{
+    text:window.location.href,
+    width:1200,
+    height:1200,
+    colorDark:'#000',
+    colorLight:'#fff',
+    correctLevel:QRCode.CorrectLevel.H
+  });
+
+  setTimeout(()=>{
+    const canvas=temp.querySelector('canvas');
+    const img=temp.querySelector('img');
+    const url=canvas?canvas.toDataURL('image/png'):img?.src;
+
+    if(url) {
+      const a=document.createElement('a');
+      a.href=url;
+      a.download='Abu-Elkhair-QR.png';
+      a.click();
     } else {
-      qrBox.textContent = 'تعذر تحميل مولّد QR. تأكد من الاتصال بالإنترنت.';
+      alert('تعذر إنشاء الصورة');
     }
 
-    function downloadQR() {
-      if (!window.QRCode) {
-        alert('تعذر تحميل مولّد QR. تأكد من الاتصال بالإنترنت ثم حاول مرة أخرى.');
-        return;
-      }
-      const highResBox = document.createElement('div');
-      highResBox.style.position = 'fixed';
-      highResBox.style.left = '-9999px';
-      highResBox.style.top = '0';
-      document.body.appendChild(highResBox);
-      new QRCode(highResBox, {
-        text: window.location.href, width: 1200, height: 1200,
-        colorDark: '#000000', colorLight: '#ffffff',
-        correctLevel: QRCode.CorrectLevel.H
-      });
-      setTimeout(() => {
-        const canvas = highResBox.querySelector('canvas');
-        const img = highResBox.querySelector('img');
-        const dataUrl = canvas ? canvas.toDataURL('image/png') : (img ? img.src : '');
-        if (dataUrl) {
-          const link = document.createElement('a');
-          link.href = dataUrl;
-          link.download = 'social-links-QR-print.png';
-          document.body.appendChild(link);
-          link.click();
-          link.remove();
-        } else {
-          alert('لم نتمكن من إنشاء صورة QR. حاول مرة أخرى.');
-        }
-        highResBox.remove();
-      }, 300);
-    }
-  </script>
+    temp.remove();
+  },500);
+}
+</script>
+
 </body>
 </html>
